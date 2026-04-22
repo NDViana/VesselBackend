@@ -8,12 +8,12 @@ import java.util.Optional;
 public interface ExerciseSetRepository extends JpaRepository<ExerciseSetEntity,Long> {
 
     // Familiarize with Spring Data JPA in order to understand these
-    List<ExerciseSetEntity> findAllByWorkoutSessionIdOrderByWorkoutOrderAsc(Long workoutSessionId); // Session sets in order
-    List<ExerciseSetEntity> findAllByExerciseIdOrderByCreatedAtDesc(Long exerciseId); // Exercise Set History
-    Optional<ExerciseSetEntity> findFirstByExerciseIdOrderByCreatedAtDesc(Long exerciseId); // Last Set History
+    List<ExerciseSetEntity> findAllByWorkoutSession_IdOrderByWorkoutOrderAsc(Long workoutSessionId); // Session sets in order
+    List<ExerciseSetEntity> findAllByExercise_IdOrderByCreatedAtDesc(Long exerciseId); // Exercise Set History
+    Optional<ExerciseSetEntity> findFirstByExercise_IdOrderByCreatedAtDesc(Long exerciseId); // Last Set History
 
     // returns num of deleted
-    long deleteAllByExerciseId(Long exerciseId); // Deletes all exercises
-    long deleteAllByWorkoutSessionIdAndExerciseId(Long workoutSessionId, Long exerciseId); //Delete sets from session
+    long deleteAllByExercise_Id(Long exerciseId); // Deletes all exercises
+    long deleteAllByWorkoutSession_IdAndExercise_Id(Long workoutSessionId, Long exerciseId); //Delete sets from session
 
 }

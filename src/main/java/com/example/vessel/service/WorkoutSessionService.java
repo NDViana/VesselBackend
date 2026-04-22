@@ -24,7 +24,7 @@ public class WorkoutSessionService {
         if (userId == null) {
             throw new IllegalArgumentException("invalid userId");
         }
-        return workoutSessionRepository.findAllByUserIdOrderByStartTimeDesc(userId);
+        return workoutSessionRepository.findAllByUser_IdOrderByStartTimeDesc(userId);
     }
 
     // Finds most recent session including current
@@ -33,7 +33,7 @@ public class WorkoutSessionService {
         if (userId == null) {
             throw new IllegalArgumentException("invalid userId");
         }
-        return workoutSessionRepository.findFirstByUserIdAndEndTimeIsNullOrderByStartTimeDesc(userId);
+        return workoutSessionRepository.findFirstByUser_IdAndEndTimeIsNullOrderByStartTimeDesc(userId);
     }
 
     // Either throws error if session exists or creates new Session
@@ -50,5 +50,15 @@ public class WorkoutSessionService {
         s.setUser(user);
         return workoutSessionRepository.save(s);
     }
+
+    public WorkoutSessionEntity endSession(Long userId){
+        if (userId == null) throw new IllegalArgumentException("invalid userId");
+
+        WorkoutSessionEntity currentSession = findCurrentSession(userId).orElseThrow(()-> new IllegalStateException("No active session found"));
+        currentSession.setEndTime(Instant.now());
+        return workoutSessionRepository.save(currentSession);
+        
+    }
+
 
 }

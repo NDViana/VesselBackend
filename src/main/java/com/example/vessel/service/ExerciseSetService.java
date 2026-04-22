@@ -22,7 +22,7 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid workoutSessionId");
         }
-        return exerciseSetRepository.findAllByWorkoutSessionIdOrderByWorkoutOrderAsc(workoutSessionId);
+        return exerciseSetRepository.findAllByWorkoutSession_IdOrderByWorkoutOrderAsc(workoutSessionId);
 
     }
 
@@ -33,7 +33,7 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid exerciseId");
         }
-        return exerciseSetRepository.findAllByExerciseIdOrderByCreatedAtDesc(exerciseId);
+        return exerciseSetRepository.findAllByExercise_IdOrderByCreatedAtDesc(exerciseId);
     }
 
     // Deletes all exercise sets
@@ -43,7 +43,7 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid exerciseId");
         }
-        return exerciseSetRepository.deleteAllByExerciseId(exerciseId);
+        return exerciseSetRepository.deleteAllByExercise_Id(exerciseId);
 
     }
 
@@ -57,7 +57,7 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid workoutSessionId");
         }
-        return exerciseSetRepository.deleteAllByWorkoutSessionIdAndExerciseId(workoutSessionId,exerciseId);
+        return exerciseSetRepository.deleteAllByWorkoutSession_IdAndExercise_Id(workoutSessionId,exerciseId);
     }
 
     // Exercise History
@@ -67,7 +67,7 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid exerciseId");
         }
-        return exerciseSetRepository.findFirstByExerciseIdOrderByCreatedAtDesc(exerciseId);
+        return exerciseSetRepository.findFirstByExercise_IdOrderByCreatedAtDesc(exerciseId);
     }
 }
 

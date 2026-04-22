@@ -14,5 +14,4 @@ public interface ExerciseRepository extends JpaRepository<ExerciseEntity, Long> 
     // Optional Avoids null and returns empty
     Optional<ExerciseEntity> findByNameIgnoreCase(String name);
     List<ExerciseEntity> findAllByMuscleGroup(MuscleGroup muscleGroup);
-
 }

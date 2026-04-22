@@ -9,6 +9,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Long>{
     // For Account Lookup
     // Optional Avoids null and returns empty
     Optional<UserEntity> findByEmail(String email);
+
     boolean existsByEmail(String email);
 
 
