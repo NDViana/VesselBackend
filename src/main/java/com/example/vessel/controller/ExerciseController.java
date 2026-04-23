@@ -29,23 +29,38 @@ public class ExerciseController {
 
 
     @GetMapping("/all")
-    public List<ExerciseResponse> getExercises() {
-        List<ExerciseEntity> exercises = exerciseService.getAllExercises();
+    public List<ExerciseResponse> getExercises(@RequestParam Long userId) {
+        List<ExerciseEntity> exercises = exerciseService.getAllExercises(userId);
         return exercises.stream().map(ExerciseController::toResponse).toList();
     }
 
     @GetMapping("/by-muscle-group")
-    public List<ExerciseResponse> getExercisesByMuscleGroup(@RequestParam MuscleGroup muscleGroup)
+    public List<ExerciseResponse> getExercisesByMuscleGroup(
+            @RequestParam Long userId,
+            @RequestParam MuscleGroup muscleGroup
+    )
     {
-        List<ExerciseEntity> exercises = exerciseService.getAllExercisesByMuscleGroup(muscleGroup);
+        List<ExerciseEntity> exercises = exerciseService.getAllExercisesByMuscleGroup(userId, muscleGroup);
         return exercises.stream().map(ExerciseController::toResponse).toList();
     }
 
     @GetMapping("/by-name")
-    public ExerciseResponse getExercise(@RequestParam String name)
+    public ExerciseResponse getExercise(
+            @RequestParam Long userId,
+            @RequestParam String name
+    )
     {
-        ExerciseEntity exercise = exerciseService.getExercise(name);
+        ExerciseEntity exercise = exerciseService.getExercise(name, userId);
         return toResponse(exercise);
+    }
+
+    @GetMapping("/search")
+    public List<ExerciseResponse> searchExercises(
+            @RequestParam Long userId,
+            @RequestParam String query
+    ) {
+        List<ExerciseEntity> exercises = exerciseService.searchExercises(query, userId);
+        return exercises.stream().map(ExerciseController::toResponse).toList();
     }
 
     private static ExerciseResponse toResponse(ExerciseEntity exerciseEntity) {

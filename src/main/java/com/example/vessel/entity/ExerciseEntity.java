@@ -4,11 +4,13 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+
 /*
     Exercise Entity
     -   Id
     -   Exercise name
     -   Muscle Group
+    -   Created By (UserEntity)
  */
 
 @Entity
@@ -20,11 +22,14 @@ public class ExerciseEntity {
     @Column(nullable = false, updatable = false)
     private Long id;
 
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false)
     private String name;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private MuscleGroup muscleGroup;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id")
+    private UserEntity createdBy;
 }
