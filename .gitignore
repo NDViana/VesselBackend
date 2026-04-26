@@ -34,3 +34,4 @@ build/
 
 db/password.txt
 db/db-password.txt
+compose.yaml
