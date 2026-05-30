@@ -51,6 +51,7 @@ public class WorkoutSessionService {
         return workoutSessionRepository.save(s);
     }
 
+
     public WorkoutSessionEntity endSession(Long userId){
         if (userId == null) throw new IllegalArgumentException("invalid userId");
 

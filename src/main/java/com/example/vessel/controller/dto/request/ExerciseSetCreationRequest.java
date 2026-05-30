@@ -2,6 +2,7 @@ package com.example.vessel.controller.dto.request;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -20,8 +21,8 @@ public class ExerciseSetCreationRequest {
     @JsonProperty("exerciseId") @NotNull @Positive
     private final Long exerciseId;
     @JsonProperty("reps") @Min(0)
-    private final int reps;
-    @JsonProperty("weight") @NotNull @DecimalMin("0.0")
+    private final Integer reps;
+    @JsonProperty("weight") @DecimalMin("0.0")
     private final BigDecimal weight;
     @JsonProperty("setNumber") @Min(1)
     private final int setNumber;
@@ -31,8 +32,8 @@ public class ExerciseSetCreationRequest {
     @JsonCreator
     public ExerciseSetCreationRequest(
             @JsonProperty("exerciseId") Long exerciseId,
-            @JsonProperty("reps") int reps,
-            @JsonProperty("weight") BigDecimal weight,
+            @JsonProperty("reps") @Nullable Integer reps,
+            @JsonProperty("weight") @Nullable BigDecimal weight,
             @JsonProperty("setNumber") int setNumber,
             @JsonProperty("workoutOrder") int workoutOrder
     ) {

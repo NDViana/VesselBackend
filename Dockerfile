@@ -1,6 +1,6 @@
 ## Multi-stage build for Spring Boot (Maven Wrapper)
 
-FROM eclipse-temurin:17-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /workspace
 

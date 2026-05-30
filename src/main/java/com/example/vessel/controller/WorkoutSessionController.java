@@ -1,5 +1,6 @@
 package com.example.vessel.controller;
 
+import com.example.vessel.controller.dto.response.ExerciseSetResponse;
 import com.example.vessel.controller.dto.response.WorkoutSessionResponse;
 import com.example.vessel.entity.WorkoutSessionEntity;
 import com.example.vessel.service.WorkoutSessionService;

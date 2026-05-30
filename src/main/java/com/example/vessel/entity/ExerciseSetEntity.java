@@ -53,11 +53,11 @@ public class ExerciseSetEntity {
     private ExerciseEntity exercise;
 
     @Setter
-    @Column(nullable = false)
-    private int reps;
+    @Column()
+    private Integer reps;
 
     @Setter
-    @Column(nullable = false)
+    @Column()
     private BigDecimal weight;
 
 

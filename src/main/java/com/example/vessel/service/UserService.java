@@ -2,10 +2,6 @@ package com.example.vessel.service;
 import com.example.vessel.entity.UserEntity;
 import com.example.vessel.entity.enums.Role;
 import com.example.vessel.repository.UserRepository;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
