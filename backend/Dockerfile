@@ -19,7 +19,7 @@ COPY src src
 RUN ./mvnw -q -DskipTests package
 
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
