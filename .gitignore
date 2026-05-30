@@ -1,10 +1,11 @@
+# Maven / Java
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# STS
 .apt_generated
 .classpath
 .factorypath
@@ -13,13 +14,13 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
+# IntelliJ IDEA
 .idea
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,9 +30,31 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+# VS Code
 .vscode/
 
 db/password.txt
-db/db-password.txt
 compose.yaml
+db/db-password.txt
+# macOS
+.DS_Store
+
+# Xcode / iOS
+**/DerivedData/
+**/*.xcuserstate
+**/xcuserdata/
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+*.xcscheme
+*.xcsettings
+*.xcuserstate
+*.xcuserdatad/
+*.swiftpm/
+**/.swiftpm/
+**/Package.resolved
+
+# Docker secrets
+docker/db/password.txt
+docker/db/db-password.txt
