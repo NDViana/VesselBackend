@@ -1,9 +1,13 @@
 package com.example.vessel.service;
 import com.example.vessel.entity.ExerciseEntity;
+import com.example.vessel.entity.UserEntity;
 import com.example.vessel.entity.enums.MuscleGroup;
 import com.example.vessel.repository.ExerciseRepository;
+import com.example.vessel.repository.UserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,9 +15,11 @@ import java.util.Optional;
 public class ExerciseService {
 
     private final ExerciseRepository exerciseRepository;
+    private final UserRepository userRepository;
 
-    public ExerciseService(ExerciseRepository exerciseRepository) {
+    public ExerciseService(ExerciseRepository exerciseRepository, UserRepository userRepository) {
         this.exerciseRepository = exerciseRepository;
+        this.userRepository = userRepository;
     }
 
     public List<ExerciseEntity> getAllExercises(Long userId) {
@@ -21,6 +27,29 @@ public class ExerciseService {
             throw new IllegalArgumentException("invalid userId");
         }
         return exerciseRepository.findVisibleExercises(userId);
+    }
+
+    public ExerciseEntity createExercise(Long userId, MuscleGroup muscleGroup, String name)
+    {
+        if (userId == null)
+        {
+            throw new IllegalArgumentException("invalid userId");
+        }
+        if(muscleGroup == null)
+        {
+            throw new IllegalArgumentException("invalid muscle group");
+        }
+        if (name == null || name.trim().isEmpty())
+        {
+            throw new IllegalArgumentException("name must not be blank");
+        }
+        ExerciseEntity exercise = new ExerciseEntity();
+        Optional<UserEntity> user = userRepository.findById(userId);
+        user.ifPresent(exercise::setCreatedBy);
+        exercise.setName(name);
+        exercise.setMuscleGroup(muscleGroup);
+        return exerciseRepository.save(exercise);
+
     }
 
     // Finds by name case-insensitive

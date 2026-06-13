@@ -4,10 +4,7 @@ import com.example.vessel.controller.dto.response.ExerciseResponse;
 import com.example.vessel.entity.ExerciseEntity;
 import com.example.vessel.entity.enums.MuscleGroup;
 import com.example.vessel.service.ExerciseService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -32,6 +29,17 @@ public class ExerciseController {
     public List<ExerciseResponse> getExercises(@RequestParam Long userId) {
         List<ExerciseEntity> exercises = exerciseService.getAllExercises(userId);
         return exercises.stream().map(ExerciseController::toResponse).toList();
+    }
+
+    @PostMapping("/create")
+    public ExerciseResponse createExercise(
+            @RequestParam Long userId,
+            @RequestParam MuscleGroup muscleGroup,
+            @RequestParam String name
+    )
+    {
+        ExerciseEntity exercise = exerciseService.createExercise(userId, muscleGroup, name);
+        return toResponse(exercise);
     }
 
     @GetMapping("/by-muscle-group")
