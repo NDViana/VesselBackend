@@ -10,8 +10,6 @@ public interface UserRepository extends JpaRepository<UserEntity, Long>{
     // Optional Avoids null and returns empty
     Optional<UserEntity> findByEmail(String email);
 
-    boolean existsByEmail(String email);
-
 
 
 }

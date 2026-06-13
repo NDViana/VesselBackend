@@ -6,7 +6,11 @@ import com.example.vessel.repository.ExerciseRepository;
 import com.example.vessel.repository.ExerciseSetRepository;
 import com.example.vessel.repository.WorkoutSessionRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -14,6 +18,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@Validated
 public class ExerciseSetService {
 
     // parent -> child relationship, so we need both repositories to create sets and validate sessions
@@ -26,40 +31,18 @@ public class ExerciseSetService {
         this.workoutSessionRepository = workoutSessionRepository;
         this.exerciseRepository = exerciseRepository;
     }
-
     // Session sets in order
-    public List<ExerciseSetEntity> getAllExerciseSets(Long workoutSessionId)
+    public List<ExerciseSetEntity> getAllExerciseSets(@NotNull @Min(1) Long workoutSessionId)
     {
-        if(workoutSessionId == null)
-        {
-            throw new IllegalArgumentException("invalid workoutSessionId");
-        }
+        requireWorkoutSession(workoutSessionId);
         return exerciseSetRepository.findAllByWorkoutSession_IdOrderByWorkoutOrderAsc(workoutSessionId);
 
     }
 
-    public ExerciseSetEntity createExerciseSet(Long sessionId, Long exerciseId, int reps, BigDecimal weight, int setNumber, int workoutOrder)
+    public ExerciseSetEntity createExerciseSet(@NotNull @Min(1) Long sessionId, @NotNull @Min(1) Long exerciseId, @Min(0) int reps, @NotNull @DecimalMin("0.0") BigDecimal weight, @Min(1) int setNumber, @Min(0) int workoutOrder)
     {
-        if(sessionId == null)
-        {
-            throw new IllegalArgumentException("invalid set");
-        }
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exercise");
-        }
-        if(reps < 0)
-        {
-            throw new IllegalArgumentException("reps must be non-negative");
-        }
-        if(weight.compareTo(BigDecimal.ZERO) < 0)
-        {
-            throw new IllegalArgumentException("weight must be non-negative");
-        }
-        WorkoutSessionEntity workoutSession = workoutSessionRepository.findById(sessionId)
-                .orElseThrow(()-> new EntityNotFoundException("Session ID Not found: "+ sessionId));
-        ExerciseEntity exercise = exerciseRepository.findById(exerciseId)
-                .orElseThrow(()-> new EntityNotFoundException("Exercise ID Not found: "+ exerciseId));
+        WorkoutSessionEntity workoutSession = requireWorkoutSession(sessionId);
+        ExerciseEntity exercise = requireExercise(exerciseId);
         ExerciseSetEntity exerciseSet = new ExerciseSetEntity();
         exerciseSet.setWorkoutSession(workoutSession);
         exerciseSet.setWorkoutOrder(workoutOrder);
@@ -73,61 +56,52 @@ public class ExerciseSetService {
         return exerciseSet;
     }
 
-    public List<ExerciseSetEntity> getAllExerciseSetsBySessionAndExercise(Long workoutSessionId, Long exerciseId)
+    public List<ExerciseSetEntity> getAllExerciseSetsBySessionAndExercise(@NotNull @Min(1) Long workoutSessionId, @NotNull @Min(1) Long exerciseId)
     {
-        if(workoutSessionId == null)
-        {
-            throw new IllegalArgumentException("invalid workoutSessionId");
-        }
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exerciseId");
-        }
+        requireExercise(exerciseId);
+        requireWorkoutSession(workoutSessionId);
         return exerciseSetRepository.findAllByWorkoutSession_IdAndExercise_IdOrderByWorkoutOrderAsc(workoutSessionId,exerciseId);
     }
 
     // Exercise History
-    public List<ExerciseSetEntity> getExerciseSetHistory(Long exerciseId)
+    public List<ExerciseSetEntity> getExerciseSetHistory(@NotNull @Min(1) Long exerciseId)
     {
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exerciseId");
-        }
+        requireExercise(exerciseId);
         return exerciseSetRepository.findAllByExercise_IdOrderByCreatedAtDesc(exerciseId);
     }
 
     // Deletes all exercise sets
-    public long deleteAllExerciseSets(Long exerciseId)
+    public long deleteAllExerciseSets(@NotNull @Min(1) Long exerciseId)
     {
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exerciseId");
-        }
+        requireExercise(exerciseId);
         return exerciseSetRepository.deleteAllByExercise_Id(exerciseId);
 
     }
 
-    public long deleteSessionSets(Long workoutSessionId, Long exerciseId)
+    public long deleteSessionSets(@NotNull @Min(1) Long workoutSessionId, @NotNull @Min(1) Long exerciseId)
     {
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exerciseId");
-        }
-        if(workoutSessionId == null)
-        {
-            throw new IllegalArgumentException("invalid workoutSessionId");
-        }
+        requireExercise(exerciseId);
+        requireWorkoutSession(workoutSessionId);
         return exerciseSetRepository.deleteAllByWorkoutSession_IdAndExercise_Id(workoutSessionId,exerciseId);
     }
 
     // Exercise History
-    public Optional<ExerciseSetEntity> getLastExerciseSet(Long exerciseId)
+    public Optional<ExerciseSetEntity> getLastExerciseSet(@NotNull @Min(1) Long exerciseId)
     {
-        if(exerciseId == null)
-        {
-            throw new IllegalArgumentException("invalid exerciseId");
-        }
+        requireExercise(exerciseId);
         return exerciseSetRepository.findFirstByExercise_IdOrderByCreatedAtDesc(exerciseId);
+    }
+
+    private WorkoutSessionEntity requireWorkoutSession(Long workoutSessionId)
+    {
+        return workoutSessionRepository.findById(workoutSessionId)
+                .orElseThrow(() -> new EntityNotFoundException("workout session not found: " + workoutSessionId));
+    }
+
+    private ExerciseEntity requireExercise(Long exerciseId)
+    {
+        return exerciseRepository.findById(exerciseId)
+                .orElseThrow(() -> new EntityNotFoundException("exercise not found: " + exerciseId));
     }
 }
 
