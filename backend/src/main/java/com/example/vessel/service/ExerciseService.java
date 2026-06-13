@@ -4,14 +4,17 @@ import com.example.vessel.entity.UserEntity;
 import com.example.vessel.entity.enums.MuscleGroup;
 import com.example.vessel.repository.ExerciseRepository;
 import com.example.vessel.repository.UserRepository;
-import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.annotation.Validated;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
 @Service
+@Validated
 public class ExerciseService {
 
     private final ExerciseRepository exerciseRepository;
@@ -22,90 +25,70 @@ public class ExerciseService {
         this.userRepository = userRepository;
     }
 
-    public List<ExerciseEntity> getAllExercises(Long userId) {
-        if (userId == null) {
-            throw new IllegalArgumentException("invalid userId");
-        }
+    public List<ExerciseEntity> getAllExercises(@NotNull @Min(1) Long userId) {
+        verifyUserExists(userId);
         return exerciseRepository.findVisibleExercises(userId);
     }
 
-    public ExerciseEntity createExercise(Long userId, MuscleGroup muscleGroup, String name)
+    public ExerciseEntity createExercise(@NotNull @Min(1) Long userId, @NotNull MuscleGroup muscleGroup, @NotBlank String name)
     {
-        if (userId == null)
-        {
-            throw new IllegalArgumentException("invalid userId");
-        }
-        if(muscleGroup == null)
-        {
-            throw new IllegalArgumentException("invalid muscle group");
-        }
-        if (name == null || name.trim().isEmpty())
-        {
-            throw new IllegalArgumentException("name must not be blank");
-        }
+        UserEntity user = requireUser(userId);
         ExerciseEntity exercise = new ExerciseEntity();
-        Optional<UserEntity> user = userRepository.findById(userId);
-        user.ifPresent(exercise::setCreatedBy);
-        exercise.setName(name);
+        exercise.setCreatedBy(user);
+        exercise.setName(normalizeName(name));
         exercise.setMuscleGroup(muscleGroup);
         return exerciseRepository.save(exercise);
 
     }
 
     // Finds by name case-insensitive
-    public Optional<ExerciseEntity> findByName(String name, Long userId) {
-        if (userId == null) return Optional.empty();
-        if (name == null) return Optional.empty();
-
-        String normalized = name.trim();
-        if (normalized.isEmpty()) return Optional.empty();
+    public Optional<ExerciseEntity> findByName(@NotBlank String name, @NotNull @Min(1) Long userId) {
+        verifyUserExists(userId);
+        String normalized = normalizeName(name);
 
         return exerciseRepository.findByNameIgnoreCaseAndCreatedBy_Id(normalized, userId)
                 .or(() -> exerciseRepository.findByNameIgnoreCaseAndCreatedByIsNull(normalized));
     }
 
-    public List<ExerciseEntity> getAllExercisesByMuscleGroup(Long userId, MuscleGroup muscleGroup)
+    public List<ExerciseEntity> getAllExercisesByMuscleGroup(@NotNull @Min(1) Long userId, @NotNull MuscleGroup muscleGroup)
     {
-        if(userId == null)
-        {
-            throw new IllegalArgumentException("invalid userId");
-        }
-        if(muscleGroup == null)
-        {
-            throw new IllegalArgumentException("invalid muscle group");
-        }
+        verifyUserExists(userId);
         return exerciseRepository.findVisibleExercisesByMuscleGroup(userId, muscleGroup);
     }
 
-    public ExerciseEntity getExercise(String name, Long userId)
+    public ExerciseEntity getExercise(@NotBlank String name, @NotNull @Min(1) Long userId)
     {
-        if(userId == null)
-        {
-            throw new IllegalArgumentException("invalid userId");
-        }
-        if(name ==null)
-        {
-            throw new IllegalArgumentException("name must not be blank");
-        }
-        String normalized = name.trim();
-        if(normalized.isEmpty()) {
-            throw new IllegalArgumentException("name must not be blank");
-        }
-
-        return findByName(normalized, userId)
+        return findByName(name, userId)
                 .orElseThrow(() -> new IllegalArgumentException("exercise not found"));
     }
 
-    public List<ExerciseEntity> searchExercises(String query, Long userId) {
-        if (userId == null) {
-            throw new IllegalArgumentException("invalid userId");
-        }
+    public List<ExerciseEntity> searchExercises(String query, @NotNull @Min(1) Long userId) {
+        verifyUserExists(userId);
 
         if (query == null || query.trim().isEmpty()) {
             return getAllExercises(userId);
         }
 
         return exerciseRepository.searchVisibleExercises(userId, query.trim());
+    }
+
+    private void verifyUserExists(Long userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("user not found");
+        }
+    }
+
+    private UserEntity requireUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("user not found"));
+    }
+
+    private static String normalizeName(String name) {
+        String normalized = name == null ? null : name.trim();
+        if (normalized == null || normalized.isEmpty()) {
+            throw new IllegalArgumentException("name must not be blank");
+        }
+        return normalized;
     }
 
 }
