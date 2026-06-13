@@ -12,9 +12,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
-                // ...
-                .csrf((csrf) -> csrf
-                        .ignoringRequestMatchers("/api/*")
+                .csrf(csrf -> csrf.disable()) // Disables CSRF (use with caution in production)
+                .authorizeHttpRequests(auth -> auth
+                        .anyRequest().permitAll()
                 );
         return http.build();
     }

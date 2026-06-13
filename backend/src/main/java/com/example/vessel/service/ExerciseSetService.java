@@ -8,6 +8,7 @@ import com.example.vessel.repository.WorkoutSessionRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -37,7 +38,7 @@ public class ExerciseSetService {
 
     }
 
-    public ExerciseSetEntity createExerciseSet(Long sessionId, Long exerciseId,int setNumber, int workoutOrder)
+    public ExerciseSetEntity createExerciseSet(Long sessionId, Long exerciseId, int reps, BigDecimal weight, int setNumber, int workoutOrder)
     {
         if(sessionId == null)
         {
@@ -47,6 +48,14 @@ public class ExerciseSetService {
         {
             throw new IllegalArgumentException("invalid exercise");
         }
+        if(reps < 0)
+        {
+            throw new IllegalArgumentException("reps must be non-negative");
+        }
+        if(weight.compareTo(BigDecimal.ZERO) < 0)
+        {
+            throw new IllegalArgumentException("weight must be non-negative");
+        }
         WorkoutSessionEntity workoutSession = workoutSessionRepository.findById(sessionId)
                 .orElseThrow(()-> new EntityNotFoundException("Session ID Not found: "+ sessionId));
         ExerciseEntity exercise = exerciseRepository.findById(exerciseId)
@@ -54,6 +63,8 @@ public class ExerciseSetService {
         ExerciseSetEntity exerciseSet = new ExerciseSetEntity();
         exerciseSet.setWorkoutSession(workoutSession);
         exerciseSet.setWorkoutOrder(workoutOrder);
+        exerciseSet.setWeight(weight);
+        exerciseSet.setReps(reps);
         exerciseSet.setExercise(exercise);
         exerciseSet.setSetNumber(setNumber);
         exerciseSet.setCreatedAt(Instant.now());

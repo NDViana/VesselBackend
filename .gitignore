@@ -33,9 +33,9 @@ build/
 # VS Code
 .vscode/
 
-db/password.txt
+docker/db/password.txt
 compose.yaml
-db/db-password.txt
+docker/db/db-password.txt
 # macOS
 .DS_Store
 
