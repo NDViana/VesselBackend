@@ -1,9 +1,11 @@
 package com.example.vessel.controller;
 
+import com.example.vessel.controller.dto.request.ExerciseCreationRequest;
 import com.example.vessel.controller.dto.response.ExerciseResponse;
 import com.example.vessel.entity.ExerciseEntity;
 import com.example.vessel.entity.enums.MuscleGroup;
 import com.example.vessel.service.ExerciseService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,11 +36,10 @@ public class ExerciseController {
     @PostMapping("/create")
     public ExerciseResponse createExercise(
             @RequestParam Long userId,
-            @RequestParam MuscleGroup muscleGroup,
-            @RequestParam String name
+            @Valid @RequestBody ExerciseCreationRequest exerciseCreationRequest
     )
     {
-        ExerciseEntity exercise = exerciseService.createExercise(userId, muscleGroup, name);
+        ExerciseEntity exercise = exerciseService.createExercise(userId, exerciseCreationRequest.muscleGroup(), exerciseCreationRequest.name());
         return toResponse(exercise);
     }
 

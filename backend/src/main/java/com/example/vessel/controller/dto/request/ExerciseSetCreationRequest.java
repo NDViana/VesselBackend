@@ -7,7 +7,6 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import lombok.Getter;
 
 import java.math.BigDecimal;
 
@@ -16,19 +15,11 @@ import java.math.BigDecimal;
     Contains the necessary information to create an exercise set,
     such as the workout session ID, exercise ID, number of reps, weight, set number, and workout order.
  */
-@Getter
-public class ExerciseSetCreationRequest {
-    @JsonProperty("exerciseId") @NotNull @Positive
-    private final Long exerciseId;
-    @JsonProperty("reps") @Min(0)
-    private final Integer reps;
-    @JsonProperty("weight") @DecimalMin("0.0")
-    private final BigDecimal weight;
-    @JsonProperty("setNumber") @Min(1)
-    private final int setNumber;
-    @JsonProperty("workoutOrder") @Min(0)
-    private final int workoutOrder;
-
+public record ExerciseSetCreationRequest(@JsonProperty("exerciseId") @NotNull @Positive Long exerciseId,
+                                         @JsonProperty("reps") @Min(0) Integer reps,
+                                         @JsonProperty("weight") @DecimalMin("0.0") BigDecimal weight,
+                                         @JsonProperty("setNumber") @Min(1) int setNumber,
+                                         @JsonProperty("workoutOrder") @Min(0) int workoutOrder) {
     @JsonCreator
     public ExerciseSetCreationRequest(
             @JsonProperty("exerciseId") Long exerciseId,

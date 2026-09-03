@@ -36,7 +36,7 @@ public class UserController {
 
     @PostMapping
     public UserResponse createUser(@Valid @RequestBody UserCreationRequest request) {
-        UserEntity created = userService.createUser(request.getName(), request.getEmail(), request.getPassword());
+        UserEntity created = userService.createUser(request.name(), request.email(), request.password());
         return toResponse(created);
     }
 

@@ -4,21 +4,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
 
 /*
     Request for creating a new user, used in the endpoint for user registration.
     Contains the necessary information to create a new user, such as their name, email, and password.
  */
-@Getter
-public class UserCreationRequest {
-    @JsonProperty("name") @NotBlank
-    private final String name;
-    @JsonProperty("email") @NotBlank @Email
-    private final String email;
-    @JsonProperty("password") @NotBlank @Size(min=8)
-    private final String password;
-
+public record UserCreationRequest(@JsonProperty("name") @NotBlank String name,
+                                  @JsonProperty("email") @NotBlank @Email String email,
+                                  @JsonProperty("password") @NotBlank @Size(min = 8) String password) {
     @JsonCreator
     public UserCreationRequest(
             @JsonProperty("name") String name,
