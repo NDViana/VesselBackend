@@ -7,7 +7,6 @@ import com.example.vessel.service.ExerciseSetService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
-import javax.swing.*;
 import java.util.List;
 
 /*
@@ -42,7 +41,7 @@ public class ExerciseSetController {
     public ExerciseSetResponse createExerciseSet(@PathVariable Long sessionId, @Valid @RequestBody ExerciseSetCreationRequest request)
     {
         return toResponse(exerciseSetService
-                .createExerciseSet(sessionId, request.getExerciseId(),request.getReps(), request.getWeight(), request.getSetNumber(), request.getWorkoutOrder()));
+                .createExerciseSet(sessionId, request.exerciseId(),request.reps(), request.weight(), request.setNumber(), request.workoutOrder()));
     }
     private static ExerciseSetResponse toResponse (ExerciseSetEntity exerciseSet) {
         return new ExerciseSetResponse(
