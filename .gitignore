@@ -39,22 +39,7 @@ docker/db/db-password.txt
 # macOS
 .DS_Store
 
-# Xcode / iOS
-**/DerivedData/
-**/*.xcuserstate
-**/xcuserdata/
-**/*.xcworkspace/xcuserdata/
-**/*.xcodeproj/xcuserdata/
-*.xccheckout
-*.xcscmblueprint
-*.xcscheme
-*.xcsettings
-*.xcuserstate
-*.xcuserdatad/
-*.swiftpm/
-**/.swiftpm/
-**/Package.resolved
-
 # Docker secrets
 docker/db/password.txt
 docker/db/db-password.txt
+docker/.env
