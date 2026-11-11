@@ -20,8 +20,9 @@ Dockerfile                    container build
 pom.xml                       Maven dependencies and build
 ```
 
-The separate iOS client should consume this API through its documented HTTP
-contract. Do not copy client code into this repository.
+This repository contains only the backend. Frontend applications should
+consume the API through its documented HTTP contract and remain in separate
+projects.
 
 ## Runtime shape
 
@@ -54,9 +55,9 @@ Registration stores a BCrypt password hash. Login authenticates through
 }
 ```
 
-The client must send that token on every protected request. JWTs are stateless:
-the server does not keep a login session. Never commit `JWT_SECRET`, database
-passwords, production credentials, or signing keys.
+API consumers must send that token on every protected request. JWTs are
+stateless: the server does not keep a login session. Never commit `JWT_SECRET`,
+database passwords, production credentials, or signing keys.
 
 ## HTTP API
 
@@ -122,5 +123,4 @@ then send `Authorization: Bearer <token>` to a protected route.
 6. Update this API guide when the wire contract changes.
 
 Before a public release, agree on the production API URL, HTTPS deployment,
-database backups, privacy/support links, and ownership of the separate client
-and backend repositories.
+database backups, privacy/support links, and API ownership.

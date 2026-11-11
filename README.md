@@ -1,8 +1,8 @@
 # Vessel Backend
 
-Spring Boot API for the Vessel workout-tracking application. The iOS client is
-maintained separately so the backend and client can be developed, tested, and
-published independently.
+Spring Boot API for the Vessel workout-tracking application. This repository
+contains the backend only; frontend applications consume the HTTP API from
+their own projects.
 
 ## Structure
 
@@ -11,6 +11,8 @@ published independently.
 - `Dockerfile`: production-style container build
 - `docker/`: Docker Compose for local services
 - `CODEBASE_GUIDE.md`: Refamiliarization guide
+
+No frontend or mobile application source is maintained in this repository.
 
 ## Quick start
 
